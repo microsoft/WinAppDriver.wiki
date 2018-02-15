@@ -25,7 +25,7 @@ The best way to get started is to jump straight in to one of the [samples](https
 #### What is "inspect.exe"? 
 Inspect (Inspect.exe) is a Windows-based tool that enables you select any UI element and view the element's accessibility data. You can read more about Inspect on its [Windows Dev Center](https://msdn.microsoft.com/en-us/library/windows/desktop/dd318521(v=vs.85).aspx) page. 
 #### How does "inspect.exe" relate to WinAppDriver? 
-Inspect allows users to find and locate element inside an application window. Once a desired element is located and in-focus by Inspect, users can take note of it's attribute data, and ultimately refer back to it in testing scripts for WinAppDriver to interact against. 
+Inspect allows users to find and locate element inside an application window. Once a desired element is located and in-focus by Inspect, users can take note of its attribute data, and ultimately refer back to it in testing scripts for WinAppDriver to interact against. 
 For example, in the [Calaculator Test](https://github.com/Microsoft/WinAppDriver/tree/master/Samples/C%23/CalculatorTest) sample:
 ```c++
 session.FindElementByXPath("//Button[@AutomationId=\"equalButton\"]").Click();
@@ -33,7 +33,7 @@ session.FindElementByXPath("//Button[@AutomationId=\"equalButton\"]").Click();
 The AutomationID of the "=" can easily be found through using Inspect with the Calculator application, and applied to your WinAppDriver script. 
 # **General Development & Best Practices** #
 ### What to do when an application has a splash screen or WinAppDriver fails to recognize the correct window?
-This could be due to a variety of reasons. Assuming application capabilities have been declared correctly, one possible reason for WinAppDriver failing to recognize the application window could be due to the application having splash screens. An application with a splash screen will result in WinAppDriver to throw “NoSuchWindowException” as soon as the splash times out. 
+This could be due to a variety of reasons. Assuming application capabilities have been declared correctly, one possible reason for WinAppDriver failing to recognize the application window could be due to the application having splash screens. WinAppDriver can often mistake a splash screen as the main UI window. As a result,  as soon as the splash screen vanishes, further operations will result in an error. “NoSuchWindowException” is a common response that happens as soon as the splash screen times out. 
 **WinAppDriver Logs**:
 ```sh
 {"status":23,"value":{"error":"no such window","message":"Currently selected window has been closed"}}
