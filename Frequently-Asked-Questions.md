@@ -1,17 +1,27 @@
 # **Getting Started** #
 #### What are the system requirements for WinAppDriver? 
-The WinAppDriver server or the Appium server running the UI automation should be on a Windows 10 or Windows Server 2016 machine. 
+WinAppDriver is supported on machines running **Windows 10** (Home and Pro) and **Windows Server 2016**.
+ 
 #### What type of applications are supported by WinAppDriver? 
-Supports virtually all Windows 10 applications, including UWP, WPF, WinForms, and legacy Windows 32 applications. 
- 
+Supports virtually all Windows 10 applications, including **UWP**, **WPF**, **WinForms**, and legacy **Win32**. 
+
+#### How does WinAppDriver relate to Appium? 
+Though WinAppDriver can run as a standalone, it can also serve as a plugin for Appium. If the Appium server is already running,  any oncoming requests for Windows 10 app automation will launch WinAppDriver.exe and proxy the requests.
+
+As such, users can leverage WinAppDriver into scenarios or workflows that have already been integrated with Appium. Additional notes on Appium integration can be found on our [readme](https://github.com/Microsoft/WinAppDriver/tree/v1.0#using-appium).
+
+#### Is WinAppDriver open-source?
+
+The WinAppDriver code is **not** currently open-source.  Samples, tests, and related tools are open-source.  We’re investigating the possibility of open-sourcing the WinAppDriver code.
+ 
 #### How can I contribute to WinAppDriver? 
-Though WinAppDriver is currently closed source, there are still plenty of ways for users to contribute. If you have any feedback or suggestions to improve WinAppDriver, always feel free to reach out to us at on our [GitHub board](https://github.com/Microsoft/WinAppDriver/issues) or on our [Windows Developer Feedback ](https://wpdev.uservoice.com/forums/110705-dev-platform?category_id=161358) portal. 
+Though WinAppDriver is currently closed source, there are still many ways for users to contribute. If you have any feedback or suggestions to improve WinAppDriver, always feel free to reach out to us at on our [GitHub board](https://github.com/Microsoft/WinAppDriver/issues) or on our [Windows Developer Feedback ](https://wpdev.uservoice.com/forums/110705-dev-platform?category_id=161358) portal. 
 
 Another great way to contribute is by creating your own samples and submitting a pull request to our [samples repository](https://github.com/Microsoft/WinAppDriver/tree/master/Samples). 
- 
+ 
 #### How can I try out WinAppDriver functionality? 
-WinAppDriver is targeted for all Windows 10 environments, so most UWP and legacy Windows applications running on Windows 10 can be automated by WinAppDriver. You can download the latest version of WinAppDriver from our GitHub [release page](https://github.com/Microsoft/WinAppDriver/releases), or through Appium's installer. 
- 
+You can download the latest version of WinAppDriver from our GitHub [release page](https://github.com/Microsoft/WinAppDriver/releases), or through Appium's installer. 
+ 
 The best way to get started is to jump straight in to one of the [samples](https://github.com/Microsoft/WinAppDriver/tree/master/Samples) and start playing around. We recommend the  [Calculator Test](https://github.com/Microsoft/WinAppDriver/tree/master/Samples/C%23/CalculatorTest), as it runs through the following competencies: 
 - Creating a modern UWP app session
 - Finding element using name
@@ -29,6 +39,8 @@ For example, in the [Calaculator Test](https://github.com/Microsoft/WinAppDriver
 session.FindElementByXPath("//Button[@AutomationId=\"equalButton\"]").Click();
 ```
 The AutomationID of the "=" can easily be found through using Inspect with the Calculator application, and applied to your WinAppDriver script. 
+
+
 # **General Development & Best Practices** 
 
 
@@ -63,7 +75,7 @@ CortanaSession = new WindowsDriver<WindowsElement>(new Uri(WindowsApplicationDri
 
 // Use the session to control Cortana
 CortanaSession.FindElementByAccessibilityId("SearchTextBox").SendKeys("add");
-
+```
 ### What to do when an application has a splash screen or WinAppDriver fails to recognize the correct window?
 This could be due to a variety of reasons. Assuming application capabilities have been declared correctly, one possible reason for WinAppDriver failing to recognize the application window could be due to the application having splash screens. WinAppDriver can often mistake a splash screen as the main UI window. As a result,  as soon as the splash screen vanishes, further operations will result in an error. “NoSuchWindowException” is a common response that happens as soon as the splash screen times out. 
 **WinAppDriver Logs**:
@@ -76,11 +88,15 @@ org.openqa.selenium.NoSuchWindowException: Currently selected window has been cl
 ```
 **Examples of this Issue:**
 105, 213
+
 ***Resolution***
+
 You can use a fixed delay. Below is the snippet of the workaround found in issue-ticket 213 that will work if the application under test enforce single instance and will simply bring up already launched instance when being re-launched.
 ```c#
 DesiredCapabilities appCapabilities = new DesiredCapabilities();
-appCapabilities.SetCapability("app", YourAppId);WindowsDriver<WindowsElement> session = new WindowsDriver<WindowsElement>(new Uri(WindowsApplicationDriverUrl), appCapabilities);Assert.IsNotNull(session);
+appCapabilities.SetCapability("app", YourAppId);
+WindowsDriver<WindowsElement> session = new WindowsDriver<WindowsElement>(new Uri(WindowsApplicationDriverUrl), appCapabilities);
+Assert.IsNotNull(session);
 // Wait for 5 seconds or however long it is needed for the right window to appear/for the splash screen to be dismissed
 Thread.Sleep(TimeSpan.FromSeconds(5));
 // When the application uses pre-launched existing instance, re-launching the application simply update 
@@ -110,7 +126,7 @@ session.SwitchTo().Window(allWindowHandles[0]);
 ### How to handle dynamically generated content  (e.g. interacting with the Scrollbar)
 The Alarm Clock Test serves as a good reference for this, and demonstrates two possible scenarios for handling elements in a list.
 
-**Scenario 1 - element pre-generated**
+**Scenario 1 - element pre-generated**  
 As per the spec, we implicitly scroll elements within the view when they are selected--however this relies on the UI element being generated and accessible from the start.
 The Alarm Scenario test serves as a good reference for this. From the code snippet here:
 ```C#
@@ -123,7 +139,8 @@ There exists the possibility of cases where the element UI is not generated unti
 
 The Stopwatch Scenario serves as a good example for handling dynamically generated elements. From the code snippet here:
 ```c#
-touchScreen.Scroll(lapListView.Coordinates, 0, -50);, the test scrolls to the location of the element before taking action on the desired element.
+//the test scrolls to the location of the element before taking action on the desired element.
+touchScreen.Scroll(lapListView.Coordinates, 0, -50); 
 ````
 ### Running on a Remote Machine
 
@@ -139,7 +156,7 @@ Windows Application Driver can run remotely on any Windows 10 machine with `WinA
    - **Name** -> optional, choose name for rule (e.g. WinAppDriver remote).
    
    Below command when run in admin command prompt gives same result
-   ```
+   ```shell
    netsh advfirewall firewall add rule name="WinAppDriver remote" dir=in action=allow protocol=TCP localport=4723
    ```
    
@@ -148,11 +165,11 @@ Windows Application Driver can run remotely on any Windows 10 machine with `WinA
 3. Run `WinAppDriver.exe 10.X.X.10 4723/wd/hub` as **administrator** with command line arguments as seen above specifying local IP and port
 4. On the *test runner* machine where the runner and scripts are, update the test script to point to the IP of the remote *test machine* 
 
-Sample Java Example :-
-```
-            DesiredCapabilities capabilities = new DesiredCapabilities();
-            capabilities.setCapability("app", "Microsoft.WindowsCalculator_8wekyb3d8bbwe!App");
-            CalculatorSession = (WindowsDriver)(new WindowsDriver(new URL("http://10.X.X.52:4723/wd/hub"), capabilities));
-            CalculatorSession.manage().timeouts().implicitlyWait(2, TimeUnit.SECONDS);
-            CalculatorResult = CalculatorSession.findElementByAccessibilityId("CalculatorResults");
+Sample Java Example:
+```c#
+DesiredCapabilities capabilities = new DesiredCapabilities();
+capabilities.setCapability("app", "Microsoft.WindowsCalculator_8wekyb3d8bbwe!App");
+CalculatorSession = (WindowsDriver)(new WindowsDriver(new URL("http://10.X.X.52:4723/wd/hub"), capabilities));
+CalculatorSession.manage().timeouts().implicitlyWait(2, TimeUnit.SECONDS);
+CalculatorResult = CalculatorSession.findElementByAccessibilityId("CalculatorResults");
  ```
