@@ -173,3 +173,30 @@ CalculatorSession = (WindowsDriver)(new WindowsDriver(new URL("http://10.X.X.52:
 CalculatorSession.manage().timeouts().implicitlyWait(2, TimeUnit.SECONDS);
 CalculatorResult = CalculatorSession.findElementByAccessibilityId("CalculatorResults");
  ```
+
+### Configuring Remote Agent on VSTS for UI Automation
+WinAppDriver integration on Visual Studio Team Services (VSTS) requires deploying a custom agent on a Windows 10 based machine. This can be your Azure VM, or your own personal computer. Setting up the agent on your target-machine will allow that machine to be used by VSTS to build, deploy, and run your solutions with WinAppDriver UI automation. 
+
+Before setting upthe agent on your Azure VM, ensure the following prerequisites are met: 
+- Machine is running **Windows 10 (Home, Professional, or Server 2016)**.
+- WinAppDriver (**V1.0+**) has been installed. 
+- Visual Studio 2017 installed with **VS Unit Tests** added. 
+
+Once met, complete the following steps to configure the agent:  
+1. **Preparing Permissions**
+   * You will first have to authenticate the agent with your VSTS personal access token (PAT). Detailed instructions can be found [here](https://docs.microsoft.com/en-us/vsts/build-release/actions/agents/v2-windows?view=vsts). 
+     * PAT can be created from security panel, found on the following address: 
+     ```c# 
+     https://{your_server}.visualstudio.com/_details/security/tokens
+     ```
+     * Make sure to save the PAT somewhere secure and accessible. 
+2. **Downloading agent**
+   * On your target machine, download the agent as outlined below. Detailed instructions found [here](https://docs.microsoft.com/en-us/vsts/build-release/actions/agents/v2-windows?view=vsts). 
+3. **Configuring the Agent** 
+   * Run **config.cmd** to initiate configuration on your target-machine. 
+   * Enter **“N”** when asked to run agent as service -- this will set the agent to *interactive mode*.
+   * It is recommended to **enable** auto-startup when prompted by the config tool. 
+
+For further instructions in deploying a VSTS agent, please refer to the official documentation [here](https://docs.microsoft.com/en-us/vsts/build-release/actions/agents/v2-windows?view=vsts).
+
+Once the agent is fully configured and ready to go, it can be used for the Build or VSTS release pipleines integrating with UI Automation testing. 
