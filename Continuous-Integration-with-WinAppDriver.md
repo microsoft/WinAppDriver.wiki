@@ -1,8 +1,8 @@
 
-### Configuring Remote Agent on VSTS for UI Automation
+### Setting up a custom agent to be used for UI Automation 
 WinAppDriver integration on Visual Studio Team Services (VSTS) requires deploying a custom agent on a Windows 10 based machine. This can be an Azure VM or your own personal computer. Setting up the agent on your target-machine will allow that machine to be used by VSTS to build, deploy, and run your solutions with WinAppDriver UI automation. 
 
-Before setting up the agent on your Azure VM, ensure the following prerequisites are met: 
+Before setting up the agent on your **Azure VM**, ensure the following prerequisites are met: 
 - Machine is running **Windows 10 (Home, Professional, or Server 2016)**.
 - WinAppDriver (**V1.0+**) has been installed. 
 - Visual Studio 2017 installed with **VS Unit Tests** added. 
@@ -17,6 +17,13 @@ Once met, complete the following steps to configure the agent:
      * Make sure to save the PAT somewhere secure and accessible. 
 2. **Downloading agent**
    * On your target machine, download the agent as outlined below. Detailed instructions found [here](https://docs.microsoft.com/en-us/vsts/build-release/actions/agents/v2-windows?view=vsts). 
+      * For VSTS, use the following address (this will require advanced user privileges):
+     ```c# 
+     https://{your_server}.visualstudio.com/_admin/_AgentPool?_a=roles
+     ``` 
+      * Press the Download agent button and have **Windows** selected as operating system.   
+      * Once downloaded, you can now begin to configure the agent. 
+
 3. **Configuring the Agent** 
    * Run **config.cmd** to initiate configuration on your target-machine. 
    * Enter **“N”** when asked to run agent as service -- this will set the agent to *interactive mode*.
