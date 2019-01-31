@@ -123,6 +123,11 @@ var allWindowHandles = session.WindowHandles;
 // process id (any entry of allWindowHandles)
 session.SwitchTo().Window(allWindowHandles[0]);
 ```
+### How to adjust the command timeout (the default duration of each command before a test fails)
+To change the command timeout, you can call on an overridden constructor when creating a session. Below is an example in C# using AppiumDotNetDriver binding that specifies a 10-minute command timeout:
+```c#
+WindowsDriver<WindowsElement> session = new WindowsDriver<WindowsElement>(new Uri("http://127.0.0.1:4723"), appCapabilities, TimeSpan.FromMinutes(10));
+```
 ### How to handle dynamically generated content  (e.g. interacting with the Scrollbar)
 The Alarm Clock Test serves as a good reference for this, and demonstrates two possible scenarios for handling elements in a list.
 
