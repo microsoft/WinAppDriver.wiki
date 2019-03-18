@@ -1,5 +1,5 @@
 ## You can use WinAppDriver by itself or with Appium
-When considering which approach will work best for you it helps to know more about Appium, the goal of WinAppDriver, and some considerations to help you choose.
+When considering which approach will work best for you it helps to know more about Appium, the goals of the WinAppDriver project, and some considerations when setting up your test workflow.
 
 ###  Appium
 * [Appium](http://appium.io/) is the industry leading test automation framework for mobile applications
