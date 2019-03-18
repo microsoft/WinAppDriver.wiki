@@ -34,17 +34,17 @@ WinAppDriver: http://127.0.0.1:4723<br/>
 For consistency you can tell WinAppDriver to listen to /wd/hub by passing startup arguments:<br/>
 `winappdriver.exe 127.0.0.1 4723/wd/hub`
 
-### Appium provides the Selenium Grid
+### Appium provides the [Selenium Grid](https://github.com/Microsoft/WinAppDriver/wiki/Working-with-the-Selenium-Grid)
 If you're looking for multi device management, take a look at the Selenium Grid and plan on using Appium to test your Windows devices.  Appium supports the Selenium Grid with Windows devices.
 
 ### Appium tests iOS, Android and MacOS apps
-If you're running tests for multiple devices, also doing browser tests, and get value from Appium brokering tests across devices, you should use Appium.
+If you're running tests for multiple devices, platforms, including browser tests, you should consider using Appium.  Appium can make it easier to manage tests across multiple devices.
 
 ### If you're just testing Windows Apps
 If you're just testing Windows Apps it's fine to not include Appium
 
 ### It's easy to switch back and forth
-Don't feel like this is a big decision - you can experiment, try with and without Appium, and change later if your test needs change.  Switching between WinAppDriver standalone and using Appium can be near 0 cost, with the bulk of the work dealing with the "wd/hub" difference.
+Don't feel like this is a big decision you can't later change - you can experiment, try with and without Appium, and change later if your needs change.  Switching between WinAppDriver standalone and using Appium can be near 0 cost, with the bulk of the work dealing with the "wd/hub" difference.
 
 ### Additional Reading
 Scott Hanselman's blog post [here](https://www.hanselman.com/blog/WinAppDriverTestAnyAppWithAppiumsSeleniumlikeTestsOnWindows.aspx)
