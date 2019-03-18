@@ -17,7 +17,7 @@ When considering which approach will work best for you it helps to know more abo
 
 ## Here are some tips to help decide which route is best for you
 
-### Flow of information difference
+### Differences in the flow of information
 * When using Appium in the mobile or web world:<br/>
 Test Runner >> Appium Server >> mobile/web app
 
