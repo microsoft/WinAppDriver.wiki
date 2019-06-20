@@ -41,7 +41,11 @@ NotepadSession = new WindowsDriver<WindowsElement>(new Uri("http://127.0.0.1:472
 // Use the session to control the app
 NotepadSession.FindElementByClassName("Edit").SendKeys("This is some text");
 ```
+## Inspecting UI Elements
 
+The latest Microsoft Visual Studio version by default includes the Windows SDK with a great tool to inspect the application you are testing. This tool allows you to see every UI element/node that you can query using Windows Application Driver. This **inspect.exe** tool can be found under the Windows SDK folder which is typically `C:\Program Files (x86)\Windows Kits\10\bin\x86`
+
+More detailed documentation on Inspect is available on MSDN <https://msdn.microsoft.com/library/windows/desktop/dd318521(v=vs.85).aspx>.
 ## Supported Locators to Find UI Elements
 
 Windows Application Driver supports various locators to find UI element in the application session. The table below shows all supported locator strategies with their corresponding UI element attributes shown in **inspect.exe**.
@@ -54,8 +58,6 @@ Windows Application Driver supports various locators to find UI element in the a
 | FindElementByName            	| name             	| Name                                   	| Calculator   	|
 | FindElementByTagName         	| tag name         	| LocalizedControlType (upper camel case)	| Text         	|
 | FindElementByXPath           	| xpath            	| Any                                    	| //Button[0]  	|
-
-
 
 ## Supported Capabilities
 
