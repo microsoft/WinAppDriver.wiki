@@ -38,8 +38,8 @@ We highly encourage community generated content. If you have your own documentat
 
 ## Contact 
 
-Follow us on [Twitter](https://twitter.com/mrhassanuz) as well for the latest information regarding WinAppDriver!
+Follow us on [Twitter](https://twitter.com/kyang_tweets) as well for the latest information regarding WinAppDriver!
 
 For cases where the [issues board](https://github.com/Microsoft/WinAppDriver/issues) may not be ideal, feel free to reach out to us using the following email addresses: 
-hassan.uraizee@microsoft.com or winappdriverteam@microsoft.com. 
+winappdriverteam@microsoft.com. 
 
